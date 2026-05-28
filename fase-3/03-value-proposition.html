@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Value Proposition — B2B Printing Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Literata:ital,wght@0,400;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a1628;
+    --card: #111f38;
+    --border: #1e3050;
+    --text: #e8f0fe;
+    --muted: #7a9cc5;
+    --accent: #4fc3f7;
+    --green: #4ecdc4;
+    --orange: #ff9a3c;
+    --purple: #b39ddb;
+    --red: #ef5350;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 48px 32px;
+    min-height: 100vh;
+  }
+
+  .header { margin-bottom: 48px; }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .subtitle { color: var(--muted); font-size: 14px; }
+
+  /* BEFORE/AFTER */
+  .before-after {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+  .ba-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .ba-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .ba-label.before { color: var(--red); }
+  .ba-label.after { color: var(--green); }
+  .ba-list { list-style: none; }
+  .ba-list li {
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+  }
+  .ba-list li:last-child { border-bottom: none; }
+  .ba-list.after-list li { color: var(--text); }
+  .arrow-center {
+    font-size: 28px;
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  /* IDEAS GRID */
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--accent);
+  }
+
+  .ideas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+  .idea-col {
+    background: var(--card);
+    padding: 20px;
+  }
+  .idea-col-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color);
+    color: var(--color);
+  }
+  .idea-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .idea-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .idea-text { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .idea-selected .idea-text { color: var(--text); }
+  .idea-selected .idea-dot { width: 8px; height: 8px; }
+  .check { color: var(--green); font-size: 14px; margin-top: 2px; }
+
+  /* PROPUESTA DE VALOR */
+  .value-prop {
+    background: linear-gradient(135deg, #0d2137 0%, #1a3a5c 100%);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .value-prop .vp-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .value-prop blockquote {
+    font-family: 'Literata', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--text);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* WHAT CAN USERS DO */
+  .unlock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .unlock-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .unlock-icon { font-size: 22px; flex-shrink: 0; }
+  .unlock-text { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .unlock-text strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 3px; }
+
+  footer {
+    font-size: 10px;
+    color: #2a4060;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 700px) {
+    .ideas-grid { grid-template-columns: 1fr; }
+    .before-after { grid-template-columns: 1fr; }
+    .arrow-center { transform: rotate(90deg); margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">Case Study · Artefacto 03</div>
+  <h1>Ideación & Propuesta de Valor</h1>
+  <p class="subtitle">De la Home actual a un centro de control inteligente. Ideas generadas, priorizadas y cristalizadas en una propuesta de valor clara.</p>
+</div>
+
+<!-- ANTES / DESPUÉS -->
+<div class="before-after" style="margin-bottom:40px;">
+  <div class="ba-card">
+    <div class="ba-label before">✗ Situación actual</div>
+    <ul class="ba-list">
+      <li><span>→</span>Menú estático igual para todos los perfiles</li>
+      <li><span>→</span>Sin jerarquía de información</li>
+      <li><span>→</span>Widgets poco relevantes o irrelevantes</li>
+      <li><span>→</span>El usuario no sabe qué hacer al entrar</li>
+      <li><span>→</span>Productos de valor invisible o inaccesibles</li>
+    </ul>
+  </div>
+  <div class="arrow-center">→</div>
+  <div class="ba-card">
+    <div class="ba-label after">✓ Situación objetivo</div>
+    <ul class="ba-list after-list">
+      <li><span style="color:var(--green)">→</span>Layout automático según rol del usuario</li>
+      <li><span style="color:var(--green)">→</span>Lo urgente visible desde el primer vistazo</li>
+      <li><span style="color:var(--green)">→</span>Accesos directos a las 3 apps más usadas</li>
+      <li><span style="color:var(--green)">→</span>Primera acción en menos de 30 segundos</li>
+      <li><span style="color:var(--green)">→</span>Descubrimiento contextual de nuevos productos</li>
+    </ul>
+  </div>
+</div>
+
+<!-- IDEAS POR ÁNGULO -->
+<h2>Ideas generadas — 3 ángulos</h2>
+<div class="ideas-grid">
+  <div class="idea-col" style="--color:var(--orange)">
+    <div class="idea-col-title">📋 Información</div>
+    <div class="idea-item idea-selected">
+      <span class="check">✓</span>
+      <div class="idea-text">Estado de máquinas en tiempo real (activas / caídas / con error)</div>
+    </div>
+    <div class="idea-item idea-selected">
+      <span class="check">✓</span>
+      <div class="idea-text">KPIs del día: productividad y volumen vs objetivo</div>
+    </div>
+    <div class="idea-item idea-selected">
+      <span class="check">✓</span>
+      <div class="idea-text">Jobs pendientes y alertas activas</div>
+    </div>
+    <div class="idea-item">
+      <div class="idea-dot"></div>
+      <div class="idea-text">Gráficos históricos de rendimiento por impresora</div>
+    </div>
+    <div class="idea-item">
+      <div class="idea-dot"></div>
+      <div class="idea-text">Panel "salud del negocio" con ROI del software</div>
+    </div>
+  </div>
+
+  <div class="idea-col" style="--color:var(--accent)">
+    <div class="idea-col-title">🏗️ Estructura</div>
+    <div class="idea-item idea-selected">
+      <span class="check">✓</span>
+      <div class="idea-text">3 bloques claros: Alertas · Mi negocio hoy · Descubre más</div>
+    </div>
+    <div class="idea-item idea-selected">
+      <span class="check">✓</span>
+      <div class="idea-text">Widgets editables tipo iOS — movibles y ocultables</div>
+    </div>
+    <div class="idea-item idea-selected">
+      <span class="check">✓</span>
+      <div class="idea-text">Accesos directos "tus 3 apps más usadas"</div>
+    </div>
+    <div class="idea-item">
+      <div class="idea-dot"></div>
+      <div class="idea-text">To Do Today panel con tareas accionables</div>
+    </div>
+    <div class="idea-item">
+      <div class="idea-dot"></div>
+      <div class="idea-text">Notificaciones push para alertas críticas</div>
+    </div>
+  </div>
+
+  <div class="idea-col" style="--color:var(--purple)">
+    <div class="idea-col-title">🧠 Inteligencia</div>
+    <div class="idea-item idea-selected">
+      <span class="check">✓</span>
+      <div class="idea-text">Layout precargado automáticamente según rol</div>
+    </div>
+    <div class="idea-item idea-selected">
+      <span class="check">✓</span>
+      <div class="idea-text">Cross-selling contextual con lógica behavioral</div>
+    </div>
+    <div class="idea-item idea-selected">
+      <span class="check">✓</span>
+      <div class="idea-text">Widget IA estático que simula detección de cuellos de botella</div>
+    </div>
+    <div class="idea-item">
+      <div class="idea-dot"></div>
+      <div class="idea-text">IA que aprende del uso y reordena widgets automáticamente</div>
+    </div>
+    <div class="idea-item">
+      <div class="idea-dot"></div>
+      <div class="idea-text">Gamificación / logros para fomentar adopción</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROPUESTA DE VALOR -->
+<div class="value-prop">
+  <div class="vp-label">Propuesta de valor</div>
+  <blockquote>"Transformar la Home de un menú estático y poco intuitivo a un centro de control dinámico, funcional, productivo y personalizado adaptado a cada rol y momento del usuario."</blockquote>
+</div>
+
+<!-- QUÉ PUEDEN HACER AHORA -->
+<h2>¿Qué pueden hacer que antes no podían?</h2>
+<div class="unlock-grid">
+  <div class="unlock-item">
+    <div class="unlock-icon">⚡</div>
+    <div class="unlock-text">
+      <strong>Acción en 30 segundos</strong>
+      Llegar a la tarea principal sin navegar ni buscar
+    </div>
+  </div>
+  <div class="unlock-item">
+    <div class="unlock-icon">🎯</div>
+    <div class="unlock-text">
+      <strong>Ver lo urgente primero</strong>
+      Máquinas caídas y alertas críticas visibles al instante
+    </div>
+  </div>
+  <div class="unlock-item">
+    <div class="unlock-icon">🔍</div>
+    <div class="unlock-text">
+      <strong>Descubrir más valor</strong>
+      Ver qué otros productos existen y por qué les convienen
+    </div>
+  </div>
+  <div class="unlock-item">
+    <div class="unlock-icon">🧩</div>
+    <div class="unlock-text">
+      <strong>Experiencia por rol</strong>
+      Cada perfil ve exactamente lo que necesita, sin ruido
+    </div>
+  </div>
+</div>
+
+<footer>B2B Printing Platform · Case Study · Phase 03 — Ideation & Value Proposition</footer>
+
+</body>
+</html>

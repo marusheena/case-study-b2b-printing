@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Problem Matrix — B2B Printing Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --ink: #111;
+    --muted: #888;
+    --border: #e0ddd6;
+    --card: #fff;
+    --p1: #ff6b35;
+    --p2: #9b5de5;
+    --p3: #f72585;
+    --p4: #2d6a4f;
+    --p5: #f4a261;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 48px 32px;
+    min-height: 100vh;
+  }
+  .header { margin-bottom: 48px; }
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--p1);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .subtitle { color: var(--muted); font-size: 14px; max-width: 520px; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr 220px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* LISTA DE PROBLEMAS */
+  .problem-list { display: flex; flex-direction: column; gap: 8px; }
+  .problem-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--color);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .problem-id {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color);
+    margin-bottom: 4px;
+  }
+  .problem-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .problem-data {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* MATRIZ */
+  .matrix-wrap {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+  }
+  .matrix-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .matrix {
+    position: relative;
+    height: 380px;
+    margin: 16px;
+  }
+  /* Ejes */
+  .axis-x {
+    position: absolute;
+    bottom: 40px; left: 0; right: 0;
+    height: 1px;
+    background: var(--border);
+  }
+  .axis-y {
+    position: absolute;
+    top: 0; bottom: 40px;
+    left: 50%;
+    width: 1px;
+    background: var(--border);
+  }
+  .axis-label {
+    position: absolute;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .label-top { top: 0; left: 50%; transform: translateX(-50%); }
+  .label-bottom { bottom: 0; left: 50%; transform: translateX(-50%); }
+  .label-left { bottom: 40px; left: 0; transform: translateY(50%); }
+  .label-right { bottom: 40px; right: 0; transform: translateY(50%); }
+
+  /* Cuadrantes */
+  .quadrant {
+    position: absolute;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #ccc;
+    padding: 6px;
+  }
+  .q-tl { top: 8px; left: 8px; }
+  .q-tr { top: 8px; right: 8px; text-align: right; }
+  .q-bl { bottom: 48px; left: 8px; }
+  .q-br { bottom: 48px; right: 8px; text-align: right; }
+
+  /* Puntos */
+  .dot {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: white;
+    transform: translate(-50%, -50%);
+    cursor: default;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .dot:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    z-index: 10;
+  }
+  .dot .tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    white-space: nowrap;
+    z-index: 20;
+  }
+  .dot:hover .tooltip { display: block; }
+
+  /* PRIORIDADES */
+  .priorities { display: flex; flex-direction: column; gap: 12px; }
+  .priority-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .priority-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: var(--color);
+  }
+  .priority-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .priority-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--color);
+    margin-bottom: 4px;
+  }
+  .priority-why {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .problem-statement {
+    margin-top: 24px;
+    background: var(--ink);
+    color: white;
+    border-radius: 12px;
+    padding: 24px;
+    grid-column: 1 / -1;
+  }
+  .problem-statement .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--p1);
+    margin-bottom: 10px;
+  }
+  .problem-statement p {
+    font-size: 15px;
+    line-height: 1.6;
+    font-style: italic;
+    color: #f0ece3;
+  }
+
+  footer {
+    margin-top: 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #bbb;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    .problem-statement { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">Case Study · Artefacto 02</div>
+  <h1>Problem Prioritization Matrix</h1>
+  <p class="subtitle">Problemas identificados, respaldados por datos y priorizados por impacto y frecuencia para determinar el foco del diseño.</p>
+</div>
+
+<div class="layout">
+
+  <!-- LISTA -->
+  <div class="problem-list">
+    <div class="problem-item" style="--color:var(--p1)">
+      <div class="problem-id">P1 — Bajo uso del contenido</div>
+      <div class="problem-name">La Home no engancha</div>
+      <div class="problem-data">57% se va sin interactuar. Solo 21% vuelve a la Home.</div>
+    </div>
+    <div class="problem-item" style="--color:var(--p2)">
+      <div class="problem-id">P2 — El usuario se pierde</div>
+      <div class="problem-name">Sin jerarquía clara</div>
+      <div class="problem-data">Tiempo hasta primera acción &gt;1 minuto.</div>
+    </div>
+    <div class="problem-item" style="--color:var(--p3)">
+      <div class="problem-id">P3 — Churn de software</div>
+      <div class="problem-name">No perciben el valor</div>
+      <div class="problem-data">Sin valor percibido, el cliente no renueva la suscripción.</div>
+    </div>
+    <div class="problem-item" style="--color:var(--p4)">
+      <div class="problem-id">P4 — Sobrecarga cognitiva</div>
+      <div class="problem-name">Demasiada información</div>
+      <div class="problem-data">Incapaces de tomar decisiones por bloqueo informacional.</div>
+    </div>
+    <div class="problem-item" style="--color:var(--p5)">
+      <div class="problem-id">P5 — Desconocimiento</div>
+      <div class="problem-name">No saben qué hay</div>
+      <div class="problem-data">El usuario no sabe que existen más productos disponibles.</div>
+    </div>
+  </div>
+
+  <!-- MATRIZ -->
+  <div class="matrix-wrap">
+    <div class="matrix-title">Impacto × Frecuencia</div>
+    <div class="matrix">
+      <div class="axis-x"></div>
+      <div class="axis-y"></div>
+      <div class="axis-label label-top">Alto impacto</div>
+      <div class="axis-label label-bottom">Bajo impacto</div>
+      <div class="axis-label label-left">Baja frecuencia</div>
+      <div class="axis-label label-right">Alta frecuencia</div>
+
+      <div class="quadrant q-tl">Importante<br>poco frecuente</div>
+      <div class="quadrant q-tr">🎯 Prioridad<br>máxima</div>
+      <div class="quadrant q-bl">Ignorar</div>
+      <div class="quadrant q-br">Monitorizar</div>
+
+      <!-- P2: alto impacto, alta frecuencia -->
+      <div class="dot" style="--color:var(--p2); left:35%; top:22%">
+        P2
+        <span class="tooltip">El usuario se pierde</span>
+      </div>
+      <!-- P4: alto impacto, alta frecuencia -->
+      <div class="dot" style="--color:var(--p4); left:62%; top:18%">
+        P4
+        <span class="tooltip">Sobrecarga cognitiva</span>
+      </div>
+      <!-- P3: alto impacto, alta frecuencia -->
+      <div class="dot" style="--color:var(--p3); left:78%; top:28%">
+        P3
+        <span class="tooltip">Churn de software</span>
+      </div>
+      <!-- P1: bajo impacto, alta frecuencia -->
+      <div class="dot" style="--color:var(--p1); left:70%; top:62%">
+        P1
+        <span class="tooltip">Bajo uso del contenido</span>
+      </div>
+      <!-- P5: bajo impacto, baja frecuencia -->
+      <div class="dot" style="--color:var(--p5); left:28%; top:68%">
+        P5
+        <span class="tooltip">Desconocimiento de productos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIORIDADES -->
+  <div class="priorities">
+    <div class="priority-card" style="--color:var(--p2)">
+      <div class="priority-num">Prioridad #1</div>
+      <div class="priority-name">P2 + P4</div>
+      <div class="priority-why">Sobrecarga cognitiva y falta de jerarquía. Son el prerrequisito: sin resolverlos, nada más funciona.</div>
+    </div>
+    <div class="priority-card" style="--color:var(--p3)">
+      <div class="priority-num">Prioridad #2</div>
+      <div class="priority-name">P3 — Churn</div>
+      <div class="priority-why">Consecuencia directa de P2+P4. Si el usuario no encuentra valor, no renueva.</div>
+    </div>
+    <div class="priority-card" style="--color:var(--p5)">
+      <div class="priority-num">Lagging indicator</div>
+      <div class="priority-name">P5 — Cross-sell</div>
+      <div class="priority-why">Se resolverá solo cuando P2-P4 estén resueltos. No es un problema a atacar directamente.</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM STATEMENT -->
+  <div class="problem-statement">
+    <div class="label">Problem Statement</div>
+    <p>"Los usuarios no saben qué hacer cuando entran a la Home porque la información es excesiva y no se adapta a su contexto, lo que provoca abandono, baja adopción y pérdida de oportunidades de renovación y crecimiento."</p>
+  </div>
+
+</div>
+
+<footer>B2B Printing Platform · Case Study · Phase 02 — Problem Analysis</footer>
+
+</body>
+</html>

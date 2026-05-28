@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Matrix — B2B Printing Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --ink: #111;
+    --muted: #777;
+    --border: #e0ddd6;
+    --card: #fff;
+    --c1: #ff6b35;
+    --c2: #2d6a4f;
+    --c3: #1d3557;
+    --c4: #9b5de5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 48px 32px;
+  }
+  .header { margin-bottom: 48px; }
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--c1);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .subtitle { color: var(--muted); font-size: 14px; max-width: 520px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .user-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 24px;
+    transition: box-shadow 0.2s;
+  }
+  .user-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+
+  .role-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+  .role-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .role-sub { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+    margin-top: 14px;
+  }
+  .section-label:first-of-type { margin-top: 0; }
+
+  .tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .tag.pain {
+    background: #fff0ee;
+    border-color: #ffd0c8;
+    color: #c0392b;
+  }
+
+  .quote {
+    margin-top: 14px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .assumptions-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .assumptions-box h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  .assumptions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .assumption-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    padding: 10px;
+    background: var(--bg);
+    border-radius: 8px;
+  }
+  .assumption-item::before {
+    content: '⚠';
+    color: #e6a817;
+    flex-shrink: 0;
+  }
+
+  footer {
+    margin-top: 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #bbb;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">Case Study · Artefacto 01</div>
+  <h1>User Matrix</h1>
+  <p class="subtitle">Perfiles de usuario identificados en la fase de exploración. Quiénes usan la Home, qué necesitan y qué les frustra.</p>
+</div>
+
+<div class="grid">
+
+  <div class="user-card" style="--accent:var(--c1)">
+    <span class="role-icon">⚙️</span>
+    <div class="role-name">Press Operator</div>
+    <div class="role-sub">Operario de producción</div>
+    <div class="section-label">Necesita al entrar</div>
+    <div class="tag-list">
+      <span class="tag">Estado de máquinas</span>
+      <span class="tag">Alertas activas</span>
+      <span class="tag">Trabajos del turno</span>
+    </div>
+    <div class="section-label">Frustraciones</div>
+    <div class="tag-list">
+      <span class="tag pain">Menos info que la propia máquina</span>
+      <span class="tag pain">Tiene que navegar para lo básico</span>
+    </div>
+    <div class="quote">"Normally I'm looking for down printers. But the lack of detail compared to what's on the screen of the printer itself is a little disappointing."</div>
+  </div>
+
+  <div class="user-card" style="--accent:var(--c2)">
+    <span class="role-icon">📊</span>
+    <div class="role-name">Production Manager</div>
+    <div class="role-sub">Responsable de operaciones</div>
+    <div class="section-label">Necesita al entrar</div>
+    <div class="tag-list">
+      <span class="tag">KPIs del día</span>
+      <span class="tag">Incidencias</span>
+      <span class="tag">Planificación</span>
+      <span class="tag">Productividad</span>
+    </div>
+    <div class="section-label">Frustraciones</div>
+    <div class="tag-list">
+      <span class="tag pain">Tarda más de 1 min en encontrar lo relevante</span>
+      <span class="tag pain">Dashboards no reflejan la realidad</span>
+    </div>
+    <div class="quote">"I would like to see the printer status and more updated job information... This means I have to either wait for the system to update which could be a whole day later."</div>
+  </div>
+
+  <div class="user-card" style="--accent:var(--c3)">
+    <span class="role-icon">💼</span>
+    <div class="role-name">Business Owner / PSP</div>
+    <div class="role-sub">Dueño o responsable del negocio</div>
+    <div class="section-label">Necesita al entrar</div>
+    <div class="tag-list">
+      <span class="tag">Visión global del negocio</span>
+      <span class="tag">ROI del software</span>
+      <span class="tag">Oportunidades de crecimiento</span>
+    </div>
+    <div class="section-label">Frustraciones</div>
+    <div class="tag-list">
+      <span class="tag pain">No entiende el valor de cada paquete</span>
+      <span class="tag pain">No sabe qué productos tiene disponibles</span>
+    </div>
+    <div class="quote">"Not the page that says 'oh you don't pay for this package so it's going to be blank'."</div>
+  </div>
+
+  <div class="user-card" style="--accent:var(--c4)">
+    <span class="role-icon">🔧</span>
+    <div class="role-name">IT / Admin</div>
+    <div class="role-sub">Administrador del sistema</div>
+    <div class="section-label">Necesita al entrar</div>
+    <div class="tag-list">
+      <span class="tag">Usuarios y permisos</span>
+      <span class="tag">Salud del sistema</span>
+      <span class="tag">Integraciones activas</span>
+    </div>
+    <div class="section-label">Frustraciones</div>
+    <div class="tag-list">
+      <span class="tag pain">Experiencia fragmentada entre secciones</span>
+      <span class="tag pain">Calidad desigual entre aplicaciones</span>
+    </div>
+    <div class="quote">"I just want to be able to edit the homepage and customize it to show consumable levels, ongoing prints, a knowledge zone link..."</div>
+  </div>
+
+</div>
+
+<div class="assumptions-box">
+  <h2>⚠️ Assumptions registradas</h2>
+  <div class="assumptions-grid">
+    <div class="assumption-item">Los usuarios entran a la Home como paso al menú, no como destino en sí mismo</div>
+    <div class="assumption-item">No saben qué funcionalidades premium tienen contratadas ni qué hacen</div>
+    <div class="assumption-item">El usuario principal de la Home es el Manager, no el Operario</div>
+    <div class="assumption-item">La mayoría quiere ver el estado actual, no métricas históricas</div>
+    <div class="assumption-item">La dificultad está dentro del menú: el usuario no encuentra lo que busca</div>
+    <div class="assumption-item">La Home se usa principalmente desde escritorio, no móvil</div>
+  </div>
+</div>
+
+<footer>B2B Printing Platform · Case Study · Phase 01 — User Exploration</footer>
+
+</body>
+</html>
