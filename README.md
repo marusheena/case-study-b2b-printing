@@ -43,7 +43,7 @@ Identificamos cuatro perfiles principales y sus necesidades al entrar a la Home:
 
 ![Fase 1 — Exploración de usuarios](fase-1/fase-1-exploracion.png)
 
-[Ver artefacto interactivo →](fase-1/01-user-matrix.html)
+<a href="https://marusheena.github.io/case-study-b2b-printing/fase-1/01-user-matrix.html" target="_blank">Ver artefacto interactivo →</a>
 
 ---
 
@@ -68,7 +68,7 @@ Sobrecarga cognitiva y tiempo hasta primera acción. Son el **prerrequisito**: s
 
 ![Fase 2 — Análisis y priorización](fase-2/fase-2-analisis.png)
 
-[Ver artefacto interactivo →](fase-2/02-problem-matrix.html)
+<a href="https://marusheena.github.io/case-study-b2b-printing/fase-2/02-problem-matrix.html" target="_blank">Ver artefacto interactivo →</a>
 
 ---
 
@@ -104,7 +104,7 @@ Generamos ideas desde tres ángulos:
 
 ![Fase 3 — Ideación y solución](fase-3/fase-3-ideacion.png)
 
-[Ver artefacto interactivo →](fase-3/03-value-proposition.html)
+<a href="https://marusheena.github.io/case-study-b2b-printing/fase-3/03-value-proposition.html" target="_blank">Ver artefacto interactivo →</a>
 
 ---
 
@@ -148,7 +148,7 @@ La Home rediseñada incluye:
 
 ![Fase 4 — Prototipo y MVP](fase-4/fase-4-prototipo.png)
 
-[Ver artefacto interactivo →](fase-4/04-mvp-hypothesis.html)
+<a href="https://marusheena.github.io/case-study-b2b-printing/fase-4/04-mvp-hypothesis.html" target="_blank">Ver artefacto interactivo →</a>
 
 ---
 
